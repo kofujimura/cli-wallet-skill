@@ -1,0 +1,17 @@
+{
+  "name": "cli-wallet",
+  "version": "1.0.0",
+  "description": "A minimal CLI wallet for interacting with EVM blockchains via natural language in Claude Code",
+  "main": "wallet.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["ethereum", "cli", "wallet", "claude-code", "viem", "sepolia"],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "viem": "^2.52.0"
+  }
+}
