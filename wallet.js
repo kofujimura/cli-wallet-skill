@@ -6,7 +6,8 @@
  * Commands:
  *   address                        — show wallet address
  *   balance [address]              — get ETH balance
- *   send <to> <amountEth>          — send ETH
+ *   send <to> <amountEth> --confirm-signature
+ *                                  — send ETH after explicit approval
  *   tx <hash>                      — get transaction status
  */
 
@@ -41,9 +42,13 @@ async function main() {
   }
 
   if (cmd === "send") {
-    const [to, amountEth] = args;
-    if (!to || !amountEth) { console.error("Usage: send <to> <amountEth>"); process.exit(1); }
+    const [to, amountEth, approvalFlag] = args;
+    if (!to || !amountEth) { console.error("Usage: send <to> <amountEth> --confirm-signature"); process.exit(1); }
     if (!isAddress(to)) { console.error("Invalid address"); process.exit(1); }
+    if (approvalFlag !== "--confirm-signature") {
+      console.error("Signature approval required. Re-run with --confirm-signature only after the user explicitly approves this transfer.");
+      process.exit(1);
+    }
     console.log(`Sending ${amountEth} ETH to ${to}...`);
     const hash = await walletClient.sendTransaction({
       to,
